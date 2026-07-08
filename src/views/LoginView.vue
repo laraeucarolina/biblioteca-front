@@ -1,6 +1,6 @@
 <script setup>
     import {ref, onMounted} from "vue";
-    import api from "@/services/api"
+    import api from "@/services/api";
 
 </script>
 
@@ -22,9 +22,9 @@
             <button type="submit">Entrar</button>
             
             <div class="links">
-                <a href="#">Esqueci minha senha</a>
+                <a>Esqueci minha senha</a>
                 <span>|</span>
-                <a href="#">Cadastrar</a>
+                <RouterLink :to="{name: 'cadastrar'}">Cadastrar</RouterLink>
             </div>
         </form>
     </div>
