@@ -16,10 +16,11 @@
     const repetirSenha = ref("")
 
     async function cadastrarUsuario() {
+        console.log("entrou na função")
         if (
             usuario.value.senha !== repetirSenha.value ||
             !usuario.value.email.includes("@") ||
-            !usuario.value.cpf.length !== 11
+            usuario.value.cpf.length !== 11
          ) {
             alert("existem dados inválidos");
             return;
@@ -29,8 +30,12 @@
             await api.post("/usuario/cadastrar", usuario.value);
             alert("Usuário cadastrado com sucesso");
         }
-        catch {
+        catch (error) {
             console.error(error);
+
+            console.log("Status:", error.response?.status);
+            console.log("Resposta:", error.response?.data);
+
             alert("Erro ao cadastrar usuário.");
         }
     }
@@ -123,7 +128,7 @@
                 <label for="repetirSenha">Repetir senha</label>
                 <input 
                     id="repetirSenha"
-                    type="text"
+                    type="password"
                     v-model="repetirSenha"
                     required
                 >
@@ -138,5 +143,31 @@
 </template>
 
 <style scoped>
+    :global(body) {
+        margin: 0;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+        background-color: #f2f4f8;
+        font-family: Arial, Helvetica, sans-serif;
+    }
 
+    .cadastro-container {
+        background-color: white;
+        width: 700px;
+        height: 600px;
+        border-radius: 10px;
+        box-shadow: 0 4px 40px rgb(0, 0, 0, 0.15);
+    }
+
+    .cadastro-container h2 {
+        text-align: center;
+        padding-top: 20px;
+        margin-bottom: 40px;
+        font-size: 30px;
+    }
+
+    .cadastro-container form-group {
+        display: flex;
+    }
 </style>
